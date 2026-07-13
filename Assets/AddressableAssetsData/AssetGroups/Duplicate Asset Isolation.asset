@@ -1,0 +1,275 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Duplicate Asset Isolation
+  m_EditorClassIdentifier: 
+  m_GroupName: Duplicate Asset Isolation
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 2541742ef4b894f33b554f7113805d93
+  m_SerializeEntries:
+  - m_GUID: 0406db5a14f94604a8c57ccfbc9f3b46
+    m_Address: Packages/com.unity.render-pipelines.universal/Shaders/Particles/ParticlesUnlit.shader
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0db03860c3f659b4fbc3795af708a02a
+    m_Address: Assets/Textures/Environment/CardboardSides_Nrml.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1590e0e8681d95a428c24c0ae8028c97
+    m_Address: Assets/Textures/Gameplay Elements/Chest_Chest_MetallicSmoothness.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 164077df3c7510e4fa07429e65ddf484
+    m_Address: Assets/Materials/Environment/Cardboard.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 197e5cd540a76d7488b8ee5c86223a62
+    m_Address: Assets/Textures/Dino/Dino_Dino_Normal.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ae5a6a7f151e2d4a9c0a9ba9c92d102
+    m_Address: Assets/Textures/Environment/Cardboard_Dif.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20d17ce6e4aae7d48a4b6d93cdc4727c
+    m_Address: Assets/Models/Gameplay Elements/Key.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2578c651a80a0314d8fd0834bb5d83ff
+    m_Address: Assets/Materials/Particles/FX_Star.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 29920831145b67844beef6211e67156b
+    m_Address: Assets/Animation/GoalDoor_Closed.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2cae7626c2bf8dc40b8dd84baea99167
+    m_Address: Assets/Models/Gameplay Elements/Chest.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 36e335017ad71d54fbb10842863188ae
+    m_Address: Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/FallbackShader.shader
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40228ae567dea1d4c8ca8b5dab6f587e
+    m_Address: Assets/Textures/Environment/CardboardSides_AO.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5999dfa22b38c2b4a8c4886304228f4e
+    m_Address: Assets/Textures/UI/KeyIcon.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d089b0862bdc314ebbafda47575f13f
+    m_Address: Assets/Textures/Environment/Cardboard_Nrml.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ecb06ad1ed0c3540a6358896b725f09
+    m_Address: Assets/Scenes/Level_03/Level_03Settings.lighting
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ef5e06c15a4619429db9633d6b46a2c
+    m_Address: Assets/Textures/Gameplay Elements/Key_Key_MetallicSmoothness.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5fcdbb1f8bb0ac44d8d34a32ed6bafa4
+    m_Address: Assets/Models/Gameplay Elements/Goal_Door.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60b4f9d219022404488a893b0d9b9ee7
+    m_Address: Assets/Textures/Gameplay Elements/Key_Key_Normal.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67370538fb35c754ba6f64bd4fe3e9a3
+    m_Address: Assets/Animation/DinoAnimatorController.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ea8da319b6ed5347a7a25b4ed60f282
+    m_Address: Assets/Materials/Dino.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70dca42bf6fb2154c9064e880961f7a0
+    m_Address: Assets/Animation/Chest_Anim_Open.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 777785f55ad6a8749953b09d9a30f546
+    m_Address: Assets/Materials/Gameplay Elements/Goal_Door_Goal_AlbedoTransparency.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8516d7a69675844a7a0b7095af7c46af
+    m_Address: Packages/com.unity.render-pipelines.universal/Shaders/Particles/ParticlesSimpleLit.shader
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c32906745141e64d936ee29733d3e44
+    m_Address: Assets/Textures/UI/CloseButton.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 91732b8fc893ea749b08ead272de8c5f
+    m_Address: Assets/Textures/Particles/FX_ChestParticles.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 933532a4fcc9baf4fa0491de14d08ed7
+    m_Address: Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9d4495221c44c474398a9fa172987755
+    m_Address: Assets/Materials/Particles/FX_JumpDust.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f5858cf2c3ec59428254c8fff5e9130
+    m_Address: Assets/Models/Dino.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a4ae8eba9af366945ab5d751a47d520d
+    m_Address: Assets/Textures/Dino/Dino_Dino_AlbedoTransparency.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a63ef3c86be1987478ad94640989719a
+    m_Address: Assets/Textures/Environment/CardboardSides_Dif.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a86d624505485284cbb786ea1fd3457f
+    m_Address: Assets/Materials/Particles/FX_Chest.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ac5012ecc45b04e458b6027b8195e203
+    m_Address: Assets/Animation/Chest.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad66be6bbf6e6db45ab1dcecdc99eaa8
+    m_Address: Assets/Textures/Dino/Dino_Dino_MetallicSmoothness.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b68e76f75fb761146855c073a971fda2
+    m_Address: Assets/Textures/Particles/FX_JumpDust.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b7839dad95683814aa64166edc107ae2
+    m_Address: Packages/com.unity.render-pipelines.universal/Shaders/Particles/ParticlesLit.shader
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b7f33961f96d484499228abf05199cdb
+    m_Address: Assets/Materials/Gameplay Elements/Key_Key_AlbedoTransparency.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba6317529a0472b42ba8218445ad7969
+    m_Address: Assets/Materials/Environment/Cardboard_sides.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c52c65f78363b3946882058352d4dfb2
+    m_Address: Assets/Textures/Gameplay Elements/Goal_Door_Goal_MetallicSmoothness.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca6e89236452b804b91633e6a9c4215a
+    m_Address: Assets/Textures/Dino/Dino_Dino_AO.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd165a9eb8f91e84bb339a55a27b3299
+    m_Address: Assets/Textures/Gameplay Elements/Goal_Door_Goal_AlbedoTransparency.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2fec2821dbffd94e84e95b6d34a1ad2
+    m_Address: Assets/Materials/Gameplay Elements/Chest_Chest_AlbedoTransparency.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d64c972dec7ba7c4f9849df2280e71b3
+    m_Address: Assets/Textures/Gameplay Elements/Key_Key_AlbedoTransparency.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9f5bca8775d99341944cda775ad2ef0
+    m_Address: Assets/Textures/Gameplay Elements/Chest_Chest_Normal.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e23cc4e0db3084541a836f54e3c221a3
+    m_Address: Assets/Animation/Chest_Anim_Closed.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e65d57c3ae024a947b07c6634255a3a9
+    m_Address: Assets/Animation/GoalDoor_Open.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e6e9a19c3678ded42a3bc431ebef7dbd
+    m_Address: Packages/com.unity.render-pipelines.universal/Shaders/Utils/FallbackError.shader
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0504de73548df64a85c998cecf05e86
+    m_Address: Assets/Textures/Particles/FX_Star.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f368aff4a35c2b14db6687babca10149
+    m_Address: Assets/Textures/Gameplay Elements/Chest_Chest_AlbedoTransparency.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f49492a30751de7488024e50f00c496f
+    m_Address: Assets/Animation/Goal_Door.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fbccc353fb9ef884dac30c1bf2cf8d37
+    m_Address: Assets/Textures/Gameplay Elements/Goal_Door_Goal_Normal.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 661d48ea9271a404cae43a9e2517e23a, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 59de036888d2f429db5d8e2adbc61c0e, type: 2}
+    - {fileID: 11400000, guid: 4fdafa188d45946288b4bb784fc2a66e, type: 2}
