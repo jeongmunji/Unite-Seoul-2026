@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.UI;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -12,6 +12,12 @@ public class Loading : MonoBehaviour
 
     [SerializeField]
     private GameObject m_PlayButton, m_LoadingText;
+
+    // Shaders are compiled/uploaded to the GPU lazily on first draw, which causes the
+    // magenta/white flash for the first few frames of a freshly loaded level. Warming
+    // this collection while the loading screen is visible hides that cost from the player.
+    [SerializeField]
+    private ShaderVariantCollection m_ShaderWarmup;
 
     private string language;
 
@@ -61,24 +67,30 @@ public class Loading : MonoBehaviour
     // Function to handle which level is loaded next
     public void GoToNextLevel()
     {
-        if(ApplyRemoteConfigSettings.Instance.season == "Default")
+        // Resolve the season safely. Remote Config is fetched asynchronously and may
+        // not have loaded yet, may return an empty/unrecognized value, or the settings
+        // singleton may have been unloaded with the previous scene. Use ReferenceEquals
+        // so a destroyed-but-still-readable singleton is not mistaken for null.
+        var rc = ApplyRemoteConfigSettings.Instance;
+        string season = !ReferenceEquals(rc, null) ? rc.season : "Default";
+
+        // Map the season to a scene key. Any unrecognized or empty value falls back to
+        // the normal level progression so pressing Play ALWAYS starts a level.
+        string sceneKey;
+        switch (season)
         {
-            Addressables.LoadSceneAsync("Level_0" + GameManager.s_CurrentLevel, UnityEngine.SceneManagement.LoadSceneMode.Single, true);
-        }
-        
-        // Else If the season is supposed to be Winter
-        else if (ApplyRemoteConfigSettings.Instance.season == "Winter")
-        {
-            Debug.LogError("InsideGoToNextLevel()");
-            Addressables.LoadSceneAsync("Level_0" + "4", UnityEngine.SceneManagement.LoadSceneMode.Single, true);
+            case "Winter":
+                sceneKey = "Level_04";
+                break;
+            case "Halloween":
+                sceneKey = "Level_02";
+                break;
+            default:
+                sceneKey = "Level_0" + GameManager.s_CurrentLevel;
+                break;
         }
 
-        // Else If the season is supposed to be Halloween
-        else if (ApplyRemoteConfigSettings.Instance.season == "Halloween")
-        {
-            Debug.LogError("InsideGoToNextLevel()");
-            Addressables.LoadSceneAsync("Level_0" + "2", UnityEngine.SceneManagement.LoadSceneMode.Single, true);
-        }
+        Addressables.LoadSceneAsync(sceneKey, UnityEngine.SceneManagement.LoadSceneMode.Single, true);
     }
 
     private void Update()

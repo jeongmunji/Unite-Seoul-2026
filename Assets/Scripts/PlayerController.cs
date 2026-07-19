@@ -1,5 +1,6 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
+using LoadyDungeons.RecordPlayback;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
@@ -31,12 +32,9 @@ public class PlayerController : MonoBehaviour
     
     const float k_MinMovementDistance = 1.2f;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    static void SetupFrameRate()
-    {
-        QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = 60;
-    }
+    private DustParticles m_DustParticles;
+    private float m_ParticleTimer = 0f;
+    private const float k_ParticleInterval = 0.4f;
 
     void Awake()
     {
@@ -50,6 +48,8 @@ public class PlayerController : MonoBehaviour
     {   
         m_Rigidbody = GetComponent<Rigidbody>();
         m_MainCamera = Camera.main;
+        m_DustParticles = GetComponentInChildren<DustParticles>();
+        m_ParticleTimer = k_ParticleInterval;
     }
 
     private void KeyCollected()
@@ -96,29 +96,81 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-#if UNITY_EDITOR || UNITY_STANDALONE
-        if (Input.GetMouseButton(0))
+        bool pressed;
+        Vector2 screenPosition;
+        ResolveInput(out pressed, out screenPosition);
+
+        if (pressed)
         {
-            MoveToPosition(Input.mousePosition);
+            MoveToPosition(screenPosition);
         }
         else
         {
             m_Rigidbody.linearVelocity = Vector3.zero;
         }
 
-#elif UNITY_IOS || UNITY_ANDROID
-        if (Input.touchCount > 0)
+        // apply animation
+        float currentSpeed = m_Rigidbody.linearVelocity.magnitude;
+        m_AnimatorController.SetFloat(m_VelocityHash, currentSpeed);
+
+        // populate dust particles while moving
+        if (m_DustParticles != null && currentSpeed > 0.1f)
         {
-            Touch touch = Input.GetTouch(0);
-            MoveToPosition(touch.position);
+            m_ParticleTimer += Time.deltaTime;
+
+            if (m_ParticleTimer >= k_ParticleInterval)
+            {
+                m_DustParticles.PlayParticles();
+                m_ParticleTimer = 0f;
+            }
         }
         else
         {
-            m_Rigidbody.linearVelocity = Vector3.zero;
+            // ensure the next movement puffs dust immediately
+            m_ParticleTimer = k_ParticleInterval;
         }
+    }
+
+    // Resolves this frame's input. During replay the values come from the recording;
+    // otherwise live input is read (and captured when a recording is active).
+    void ResolveInput(out bool pressed, out Vector2 screenPosition)
+    {
+        var recordPlay = RecordPlayService.Instance;
+
+        if (recordPlay != null && recordPlay.IsReplaying)
+        {
+            recordPlay.GetReplayInput(out pressed, out screenPosition);
+            return;
+        }
+
+        ReadLiveInput(out pressed, out screenPosition);
+
+        if (recordPlay != null && recordPlay.IsRecording)
+        {
+            recordPlay.RecordFrame(pressed, screenPosition);
+        }
+    }
+
+    void ReadLiveInput(out bool pressed, out Vector2 screenPosition)
+    {
+#if UNITY_EDITOR || UNITY_STANDALONE
+        pressed = Input.GetMouseButton(0);
+        screenPosition = Input.mousePosition;
+#elif UNITY_IOS || UNITY_ANDROID
+        if (Input.touchCount > 0)
+        {
+            pressed = true;
+            screenPosition = Input.GetTouch(0).position;
+        }
+        else
+        {
+            pressed = false;
+            screenPosition = Vector2.zero;
+        }
+#else
+        pressed = false;
+        screenPosition = Vector2.zero;
 #endif
-        // apply animation
-        m_AnimatorController.SetFloat(m_VelocityHash, m_Rigidbody.linearVelocity.magnitude);
     }
 
     void MoveToPosition(Vector2 screenPosition)
@@ -166,12 +218,28 @@ public class PlayerController : MonoBehaviour
 
     public void SetMovementSpeed(float speed)
     {
+        // Remote Config can return 0 when the key is missing/unset, which would leave
+        // the player unable to move. Keep the existing (inspector) value in that case.
+        if (speed <= 0f)
+        {
+            Debug.LogWarning("Ignoring invalid movement speed (" + speed + "), keeping " + m_MovementSpeed);
+            return;
+        }
+
         m_MovementSpeed = speed;
         Debug.Log("Movement Speed Set! " + m_MovementSpeed);
     }
 
     public void SetCharacterSize(float size)
     {
+        // Remote Config can return 0 when the key is missing/unset, which would scale
+        // the character to (0,0,0) and make it invisible. Keep the existing value then.
+        if (size <= 0f)
+        {
+            Debug.LogWarning("Ignoring invalid character size (" + size + "), keeping " + m_CharacterSize);
+            return;
+        }
+
         m_CharacterSize = size;
         gameObject.transform.localScale = new Vector3(m_CharacterSize,m_CharacterSize,m_CharacterSize);
         Debug.Log("Local Scale Set! " + gameObject.transform.localScale);

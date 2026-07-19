@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
@@ -60,7 +60,13 @@ public class PlayerConfigurator : MonoBehaviour
 
     private void OnDisable()
     {
-        m_HatLoadingHandle.Completed -= OnHatInstantiated;
+        // The handle is only assigned in SetHat(), which runs only when a hat is unlocked.
+        // Guard against unsubscribing from a default/invalid handle to avoid
+        // "Attempting to use an invalid operation handle".
+        if (m_HatLoadingHandle.IsValid())
+        {
+            m_HatLoadingHandle.Completed -= OnHatInstantiated;
+        }
     }
 
     private void OnHatInstantiated(AsyncOperationHandle obj)

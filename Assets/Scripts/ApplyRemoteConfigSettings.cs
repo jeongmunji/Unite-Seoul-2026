@@ -19,7 +19,7 @@ public class ApplyRemoteConfigSettings : MonoBehaviour
     public string language = "English";
     public string season = "Default";
     public float characterSize = 1.0f;
-    public float characterSpeed = 1.0f;
+    public float characterSpeed = 5.0f;
     public int activeHat = 0;
 
     // References to Start and Store text components
