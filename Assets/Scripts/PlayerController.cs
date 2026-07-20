@@ -82,7 +82,8 @@ public class PlayerController : MonoBehaviour
                 other.gameObject.GetComponent<Door>().Open();
 
                 // TODO: Change this number to a member variable
-                StartCoroutine(LevelCompleted());
+                // StartCoroutine(LevelCompleted());
+                GameManager.LevelCompleted();
             }
         }
     }

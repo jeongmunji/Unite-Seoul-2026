@@ -1,8 +1,9 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.AddressableAssets;
+using LoadyDungeons.Profiling;
 
-public class GameManager : MonoBehaviour
+public class GameManager
 {
     public static GameManager Instance {get; private set;}
     
@@ -17,14 +18,6 @@ public class GameManager : MonoBehaviour
     {
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = 60;
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
     }
 
     public void OnEnable()
@@ -64,7 +57,10 @@ public class GameManager : MonoBehaviour
 
     public static void ExitGameplay()
     {
+        s_CurrentLevel = 0;
         Addressables.LoadSceneAsync("MainMenu", UnityEngine.SceneManagement.LoadSceneMode.Single, true);
+
+        ProfilerRecorderService.Instance.StopRecording(true);
     }
 
     public static void LoadStore()

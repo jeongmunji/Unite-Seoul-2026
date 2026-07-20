@@ -97,5 +97,12 @@ public class Loading : MonoBehaviour
     {
         // We don't need to check for this value every single frame, and certainly not after the scene has been loaded
         m_LoadingSlider.value = m_SceneHandle.GetDownloadStatus().Percent;
+
+        if (m_SceneHandle.Status == AsyncOperationStatus.Succeeded)
+        {
+            m_LoadingSlider.value = 1.0f;
+
+            GoToNextLevel();
+        }
     }
 }
