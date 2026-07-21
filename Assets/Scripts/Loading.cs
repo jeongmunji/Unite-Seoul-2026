@@ -21,6 +21,11 @@ public class Loading : MonoBehaviour
 
     private string language;
 
+    // GoToNextLevel kicks off an async scene load that takes several frames to complete.
+    // Without this guard, Update() would re-trigger the load every frame while the handle
+    // still reports Succeeded, loading the level scene multiple times in a row.
+    private bool m_IsLoadingNextLevel;
+
     void OnEnable()
     {
         m_SceneHandle = Addressables.DownloadDependenciesAsync("Level_0" + GameManager.s_CurrentLevel);
@@ -67,7 +72,13 @@ public class Loading : MonoBehaviour
     // Function to handle which level is loaded next
     public void GoToNextLevel()
     {
-        // Resolve the season safely. Remote Config is fetched asynchronously and may
+        // Ensure the level scene is only loaded once, even if this is called repeatedly
+        // (e.g. from Update every frame, or from Update AND the Play button).
+        if (m_IsLoadingNextLevel)
+            return;
+        m_IsLoadingNextLevel = true;
+
+        // Resolve the season safely.Remote Config is fetched asynchronously and may
         // not have loaded yet, may return an empty/unrecognized value, or the settings
         // singleton may have been unloaded with the previous scene. Use ReferenceEquals
         // so a destroyed-but-still-readable singleton is not mistaken for null.
